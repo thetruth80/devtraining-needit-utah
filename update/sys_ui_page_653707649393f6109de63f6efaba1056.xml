@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script><![CDATA[function updateFiledValue() {
+    var gdw = GlideDialogWindow.get();
+    var sys_id = gdw.getPreference('sys_id');
+    var updateValue = 'System Populate Test: This content is updated by Ajax.';
+
+    var ga = new GlideAjax('UpdateFieldByAjax');
+    ga.addParam('sysparm_name', 'updateField');
+    ga.addParam('sysparm_sys_id', sys_id);
+    ga.addParam('sysparm_field', 'short_description');
+    ga.addParam('sysparm_value', updateValue);
+
+    ga.getXML(); // Synchronous request, wait for server response
+    gdw.destroy(); // Close dialog directly
+    return false;
+}]]></client_script>
+        <description/>
+        <direct>false</direct>
+        <endpoint>x_58872_needit_Dialog_Change.do</endpoint>
+        <html><![CDATA[<g:ui_form>
+    <div class="modal-body">
+        <div class="form-inline" style="padding: 10px 0; font-size: 14px; line-height: 1.6;">
+            <span class="text-primary">
+                <span style="margin-right: 14px;">When click [OK],</span>
+                <span class="bold" style="font-style: margin: 0 8px; color: #FF4500; font-size: 14px">
+                    "System Populate Test: This content is updated by Ajax."
+                </span>
+                <span style="margin-left: 14px;">Will be set to the Short Description.</span>
+            </span>
+        </div>
+        <div class="pull-right" style="margin-top: 15px;">
+            <g:dialog_buttons_ok_cancel ok="return updateFiledValue();" />
+        </div>
+    </div>
+</g:ui_form>]]></html>
+        <name>Dialog_Change</name>
+        <processing_script/>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-02-23 10:24:21</sys_created_on>
+        <sys_id>653707649393f6109de63f6efaba1056</sys_id>
+        <sys_mod_count>38</sys_mod_count>
+        <sys_name>Dialog_Change</sys_name>
+        <sys_package display_value="NeedIt" source="x_58872_needit">6ead8e780f603200cd674f8ce1050ed1</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeedIt">6ead8e780f603200cd674f8ce1050ed1</sys_scope>
+        <sys_update_name>sys_ui_page_653707649393f6109de63f6efaba1056</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-02-24 13:00:29</sys_updated_on>
+    </sys_ui_page>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>653707649393f6109de63f6efaba1056</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-02-23 10:24:20</sys_created_on>
+        <sys_id>52e9c3a89393f6109de63f6efaba107c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-02-23 10:24:20</sys_updated_on>
+        <table>sys_ui_page</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>
